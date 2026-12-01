@@ -118,6 +118,7 @@ public class NewEventsGameTests {
 		helper.assertTrue(Math.abs(caller.getMaxHealth() - 180.0f) < 1e-3, "tidecaller health " + caller.getMaxHealth());
 		helper.assertTrue(caller.getItemBySlot(EquipmentSlot.MAINHAND).isEmpty(), "the tidecaller holds something");
 		helper.assertFalse(Creature.parts(caller).isEmpty(), "the tidecaller has no model");
+		helper.assertTrue(caller.hasEffect(MobEffects.FIRE_RESISTANCE), "the tidecaller can burn in daylight");
 		caller.hurtServer(level, level.damageSources().playerAttack(player), 10000.0f);
 
 		helper.runAfterDelay(3, () -> {

@@ -4,6 +4,18 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [2.1.1] - Unreleased
+
+The final art for the Piglin Warchief, The Tidecaller, the Warchief's Cleaver and the Tidecaller's Conch.
+
+### Changed
+
+- New 3D models for the Piglin Warchief and The Tidecaller, and new icons for the Warchief's Cleaver and the Tidecaller's Conch, in the resource pack of every version.
+
+### Fixed
+
+- The Tidecaller no longer catches fire in daylight (a summoned one burned like a torch).
+
 ## [2.1.0] - Unreleased
 
 Three new events, presets to tune how much combat you want, and personal statistics, on all five Minecraft versions.

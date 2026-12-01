@@ -53,6 +53,7 @@ public final class Tidecaller {
 		caller.snapTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, level.getRandom().nextFloat() * 360.0f, 0.0f);
 		caller.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), EntitySpawnReason.EVENT, null);
 		caller.setCanBreakDoors(false);
+		caller.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, MobEffectInstance.INFINITE_DURATION, 0, false, false));
 		MobSpawning.setBase(caller, Attributes.SCALE, 1.4);
 		MobSpawning.setBase(caller, Attributes.MAX_HEALTH, health);
 		MobSpawning.setBase(caller, Attributes.ATTACK_DAMAGE, 7.0);
@@ -75,6 +76,7 @@ public final class Tidecaller {
 	}
 
 	private static void act(ServerLevel level, Mob caller, int tick) {
+		caller.clearFire();
 		if (Creature.everySeconds(caller, tick, UNDERTOW_SECONDS) && caller.getTarget() != null) {
 			undertow(level, caller);
 		}
