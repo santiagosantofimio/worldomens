@@ -417,6 +417,43 @@ def tidecaller():
     return filled, colours
 
 
+def gravedigger():
+    rng = random.Random(61)
+    filled, colours = grid(BIG_SIZE)
+    coat = np.array([74, 52, 36])
+    dark = np.array([42, 30, 22])
+    skin = np.array([168, 172, 156])
+    stone = np.array([116, 120, 112])
+    moss = np.array([86, 116, 54])
+    glow = np.array([130, 255, 130])
+    lamp = np.array([255, 196, 84])
+
+    def cloth(x, y, z):
+        return coat * rng.uniform(0.85, 1.1)
+
+    for lo_x in (10, 18):
+        box(filled, colours, (lo_x, 0, 12), (lo_x + 4, 6, 18), lambda x, y, z: dark * rng.uniform(0.9, 1.1))
+    for y in range(4, 20):
+        spread = 8 - (y - 4) * 0.2
+        box(filled, colours, (int(16 - spread), y, 10), (int(16 + spread + 0.5), y + 1, 20), cloth)
+    box(filled, colours, (9, 20, 11), (23, 23, 20), cloth)
+    box(filled, colours, (9, 12, 9), (23, 14, 10), lambda x, y, z: dark * rng.uniform(0.9, 1.1))
+    for lo_x in (5, 23):
+        box(filled, colours, (lo_x, 11, 11), (lo_x + 4, 23, 17), cloth)
+        box(filled, colours, (lo_x, 8, 11), (lo_x + 4, 11, 16), lambda x, y, z: skin * rng.uniform(0.92, 1.06))
+    box(filled, colours, (11, 21, 8), (21, 28, 17), lambda x, y, z: skin * rng.uniform(0.92, 1.06))
+    paint_front(filled, colours, [(13, 24), (14, 24), (18, 24), (19, 24)], glow)
+    paint_front(filled, colours, [(14, 22), (15, 22), (16, 22), (17, 22), (18, 22)], np.array([50, 40, 36]))
+    box(filled, colours, (7, 27, 5), (25, 28, 20), lambda x, y, z: dark * rng.uniform(0.9, 1.1))
+    box(filled, colours, (11, 28, 9), (21, 31, 17), lambda x, y, z: dark * rng.uniform(0.95, 1.15))
+    box(filled, colours, (11, 28, 8), (21, 29, 9), lambda x, y, z: moss)
+    box(filled, colours, (9, 9, 20), (23, 27, 24), lambda x, y, z: (moss if y > 23 and rng.random() < 0.6 or rng.random() < 0.12 else stone * rng.uniform(0.85, 1.1)))
+    box(filled, colours, (11, 27, 20), (21, 30, 24), lambda x, y, z: moss if rng.random() < 0.35 else stone * rng.uniform(0.85, 1.1))
+    box(filled, colours, (20, 8, 7), (23, 12, 10), lambda x, y, z: lamp if 9 <= y <= 10 else dark)
+    box(filled, colours, (21, 12, 8), (22, 13, 10), lambda x, y, z: dark)
+    return filled, colours
+
+
 BUILDERS = {
     "blood_moon_lord": blood_moon_lord,
     "blood_eye": blood_eye,
@@ -429,8 +466,9 @@ BUILDERS = {
     "void_stalker": void_stalker,
     "piglin_warchief": piglin_warchief,
     "tidecaller": tidecaller,
+    "gravedigger": gravedigger,
 }
-BIG = {"nomad_merchant", "horde_warlord", "spectral_captain", "magma_colossus", "void_stalker", "piglin_warchief", "tidecaller"}
+BIG = {"nomad_merchant", "horde_warlord", "spectral_captain", "magma_colossus", "void_stalker", "piglin_warchief", "tidecaller", "gravedigger"}
 
 
 def main():

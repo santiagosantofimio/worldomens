@@ -2,7 +2,7 @@
 
 [English below](#english)
 
-Eventos aleatorios que dan vida a tu servidor de Minecraft: lunas de sangre, fiebres del oro, lluvias de meteoritos, tormentas eléctricas, cosechas benditas, caravanas de mercaderes, hordas, cazas del tesoro, erupciones en el Nether y tormentas del vacío en el End, con criaturas y jefes propios.
+Eventos aleatorios que dan vida a tu servidor de Minecraft: lunas de sangre, fiebres del oro, lluvias de meteoritos, tormentas eléctricas, cosechas benditas, caravanas de mercaderes, hordas, cazas del tesoro, eclipses, ventiscas, noches de luciérnagas, festivales de pesca, mareas de ahogados, asedios a aldeas, erupciones y bandas de piglins en el Nether y tormentas del vacío en el End, con criaturas y jefes propios.
 
 **Solo servidor.** Se instala únicamente en el servidor: los jugadores entran con Minecraft vanilla, sin instalar nada, y lo ven todo (boss bar, títulos, partículas y sonidos vanilla). También funciona en un jugador.
 
@@ -20,6 +20,13 @@ Eventos aleatorios que dan vida a tu servidor de Minecraft: lunas de sangre, fie
 | **Caza del tesoro** | De día, aparece un cofre con botín en la superficie, no muy lejos de los jugadores. La barra de acción dice a cada uno si va frío o caliente, y una columna de luz sale del cofre. Quien lo abra primero gana, pero el Capitán espectral se alza para guardarlo y el cofre no se abre hasta que cae. |
 | **Erupción** (Nether) | Géiseres de fuego brotan del suelo alrededor de los jugadores, con un momento de aviso para apartarse, y el Coloso de magma sube a cazarlos. Los monstruos que mueren entre tanto pueden dejar un corazón de magma. No toca ningún bloque. |
 | **Tormenta del vacío** (End) | Los acechadores del vacío aparecen de la nada para cazar a los jugadores, y los pulsos del vacío los levantan del suelo y los dejan caer despacio. Los pulsos solo empujan hacia arriba: no tiran a nadie de la isla. |
+| **Eclipse** | De día, el cielo se oscurece y los monstruos caminan bajo el sol sin arder. Los phantoms se lanzan en picado y el Espectro del eclipse ciega con pulsos de oscuridad. |
+| **Ventisca** | En biomas nevados. A la intemperie los jugadores se van congelando salvo que se cubran, estén junto a un fuego o lleven cuero. Los vagabundos cazan en la tormenta y baja el Yeti de escarcha. |
+| **Noche de luciérnagas** | Evento tranquilo de noche: cada jugador sigue cinco luces propias con pistas de dirección y distancia, y gana experiencia, puntos y un logro. Funciona en pacífico. |
+| **Festival de pesca** | Evento tranquilo de día, cerca del agua: Suerte mientras dura, experiencia y puntos por cada captura, y un logro al llegar a la meta. |
+| **Banda de piglins** (Nether) | Tres oleadas de piglins, brutos y hoglins; el Caudillo piglin lidera la última. La armadura de oro calma a los piglins, pero no a los brutos ni al Caudillo. |
+| **Marea de ahogados** | De noche, en la costa, tres oleadas de ahogados salen del agua; el Invocamareas lidera la última y arrastra a los jugadores hacia el mar. Termina al amanecer. |
+| **Asedio a la aldea** | De noche, si un jugador está en una aldea, tres oleadas de no muertos marchan sobre ella; el Sepulturero lidera la última y levanta más muertos. Los aldeanos y gólems cercanos no reciben daño, nadie rompe puertas, y ganar da Héroe de la aldea. |
 
 Los eventos son raros a propósito: por defecto, como mucho uno cada tres días de juego en cada dimensión. Cada evento afecta solo a su dimensión, y quien entra a mitad de un evento ve la boss bar y recibe un aviso. Un minuto antes de que empiece un evento sorteado, los jugadores reciben un aviso para prepararse.
 
@@ -44,6 +51,11 @@ Criaturas propias, con modelo 3D, que solo aparecen durante su evento:
 | **Capitán espectral** | Caza del tesoro | Jefe: el fantasma de un pirata, con sombrero de tres picos y casaca raída, que guarda el cofre y pide fuego de cañón sobre sus enemigos: una marca en el suelo y, al momento, una explosión que hace daño pero no toca el terreno. |
 | **Coloso de magma** | Erupción | Jefe: una bestia enorme de roca negra con lava en las grietas. Embiste a los jugadores y golpea el suelo, quemando y lanzando por los aires todo lo que tiene cerca. |
 | **Acechador del vacío** | Tormenta del vacío | Una sombra alta y delgada que aparece a la espalda de su presa cada pocos segundos. Su toque ciega. |
+| **Espectro del eclipse** | Eclipse | Jefe: una sombra gigante del sol apagado que se lanza sobre los jugadores y los ciega. Puede soltar un Fragmento de eclipse. |
+| **Yeti de escarcha** | Ventisca | Jefe: una bestia de nieve cuyo rugido hiela a todos los que están cerca. Puede soltar el Colmillo de escarcha. |
+| **Caudillo piglin** | Banda de piglins | Jefe: enfurece a los suyos con su rugido y llama a dos brutos cuando le queda media vida. Suelta oro y, a veces, su hacha. |
+| **Invocamareas** | Marea de ahogados | Jefe: tira de los jugadores con una resaca. Suelta prismarina y, a veces, su caracola. |
+| **El Sepulturero** | Asedio a la aldea | Jefe: un enterrador de abrigo largo que levanta zombis mientras pelea. Suelta esmeraldas, huesos y, a veces, su pala. |
 
 Cómo funcionan sin mod en el cliente: un mob vanilla invisible pone el movimiento, el combate y la caja de golpes, y una entidad de visualización montada encima muestra el modelo del resource pack. Sin el pack se ve un bloque flotando con el nombre de la criatura (por ejemplo, un bloque de magma para el meteorito vivo).
 
@@ -51,7 +63,7 @@ Cómo funcionan sin mod en el cliente: un mob vanilla invisible pone el movimien
 
 Cada criatura tiene su **huevo generador**: el huevo vanilla de su mob base, que al usarlo sobre un bloque saca la criatura de verdad, a cualquier hora y sin su evento. También se pueden invocar con `/worldomens summon <criatura>`. Una criatura invocada no pertenece a ningún evento: se queda hasta que la derrotan, con sus habilidades, su barra de jefe y su botín. Al mercader y al espíritu de la cosecha, que no reciben daño, se les puede quitar golpeándolos en creativo.
 
-Ids: `blood_moon_lord`, `blood_eye`, `mimic_sack`, `living_meteorite`, `storm_spirit`, `harvest_spirit`, `nomad_merchant`, `horde_warlord`, `spectral_captain`, `magma_colossus`, `void_stalker`. Los huevos se dan con `/worldomens give <jugadores> <criatura>_spawn_egg`.
+Ids: `blood_moon_lord`, `blood_eye`, `mimic_sack`, `living_meteorite`, `storm_spirit`, `harvest_spirit`, `nomad_merchant`, `horde_warlord`, `spectral_captain`, `magma_colossus`, `void_stalker`, `eclipse_wraith`, `frost_yeti`, `piglin_warchief`, `tidecaller`, `gravedigger`. Los huevos se dan con `/worldomens give <jugadores> <criatura>_spawn_egg`.
 
 ### Pestaña de creativo
 
@@ -73,15 +85,20 @@ En un jugador (o si un jugador instala el mod en su cliente) aparece la pestaña
 | **Corazón de magma** | El Coloso de magma, y raro de monstruos durante una erupción | Al comerlo: resistencia al fuego (5 min) y fuerza (2 min). |
 | **Martillo del coloso** | El Coloso de magma | Una maza pesada cuyos golpes prenden fuego al objetivo. |
 | **Perla inestable** | El acechador del vacío | Úsala para saltar hasta 12 bloques hacia delante, parando antes de cualquier pared. Después caes despacio unos segundos. |
+| **Fragmento de eclipse** | El Espectro del eclipse | Úsalo para ver en la oscuridad y que brillen los monstruos de alrededor (cada 60 s). |
+| **Colmillo de escarcha** | El Yeti de escarcha | Una hoja de hielo cuyos golpes enfrían y ralentizan. |
+| **Hacha del Caudillo piglin** | El Caudillo piglin | Arma. Úsala para ganar Absorción y Resistencia al fuego (cada 60 s). |
+| **Caracola del Invocamareas** | El Invocamareas | Úsala para ganar Poder del canal, Gracia del delfín y Respiración acuática (cada 90 s). |
+| **Pala del Sepulturero** | El Sepulturero | Arma. Úsala para empujar a los no muertos cercanos y dar Regeneración a los jugadores de alrededor (cada 45 s). |
 | **Sello de evento** | Participar en un evento | Moneda: los mercaderes nómadas la cambian por reliquias. |
 
-El mercader nómada vende algunos de estos ítems por esmeraldas, otras rarezas vanilla y, por sellos de evento, dos reliquias al azar: Guadaña de sangre, Pico estelar, Hacha del caudillo, Sable del capitán o Martillo del coloso.
+El mercader nómada vende algunos de estos ítems por esmeraldas, otras rarezas vanilla y, por sellos de evento, dos reliquias al azar: Guadaña de sangre, Pico estelar, Hacha del caudillo, Sable del capitán, Martillo del coloso, Hacha del Caudillo piglin, Caracola del Invocamareas o Pala del Sepulturero.
 
 Son ítems vanilla con nombre, descripción y efectos propios: funcionan en cualquier cliente. Con el resource pack opcional tienen además su propio aspecto: su propio icono, que las armas y herramientas también muestran en la mano, como las vanilla.
 
 ## Logros
 
-Una pestaña propia, «World Omens»: sobrevivir a una luna de sangre, derrotar al Señor, conseguir la guadaña, recoger un fragmento de meteorito, conseguir el Pico estelar, encontrar una pepita de la suerte, atrapar un saco mimético, derrotar a un espíritu de la tormenta, conseguir un rayo embotellado, conseguir una semilla dorada, comerciar con un mercader nómada, vencer a una horda, derrotar al Caudillo y conseguir su hacha, encontrar el tesoro, derrotar al Capitán y conseguir su sable, conseguir un corazón de magma, derrotar al Coloso y conseguir su martillo, y derrotar a un acechador y conseguir una perla inestable.
+Una pestaña propia, «World Omens»: sobrevivir a una luna de sangre, derrotar al Señor, conseguir la guadaña, recoger un fragmento de meteorito, conseguir el Pico estelar, encontrar una pepita de la suerte, atrapar un saco mimético, derrotar a un espíritu de la tormenta, conseguir un rayo embotellado, conseguir una semilla dorada, comerciar con un mercader nómada, vencer a una horda, derrotar al Caudillo y conseguir su hacha, encontrar el tesoro, derrotar al Capitán y conseguir su sable, conseguir un corazón de magma, derrotar al Coloso y conseguir su martillo, derrotar a un acechador y conseguir una perla inestable, derrotar al Espectro del eclipse y al Yeti y conseguir sus reliquias, seguir las luces, llenar el cupo del festival de pesca, repeler a la banda de piglins, la marea y el asedio, y derrotar a sus jefes y conseguir sus reliquias.
 
 ## Sin destrozos
 
@@ -89,6 +106,7 @@ Una pestaña propia, «World Omens»: sobrevivir a una luna de sangre, derrotar 
 - Con `"blockDamage": false` (o `"craters": false` en la lluvia de meteoritos), los meteoritos no cambian ningún bloque: solo sueltan los minerales.
 - La horda no trae creepers, sus zombis no rompen puertas y sus monstruos solo salen de zonas oscuras, nunca dentro de una base iluminada.
 - La cosecha bendita solo hace crecer cultivos: no coloca ni rompe bloques.
+- Los atacantes del asedio no rompen puertas ni bloques, y los aldeanos y gólems cercanos no reciben daño mientras dura.
 - El cofre del tesoro solo ocupa aire o plantas, y se va con el evento si nadie lo encuentra. Si su chunk no está cargado en ese momento, se queda ahí para quien lo encuentre.
 - Los géiseres, los golpes del coloso y los cañonazos del capitán solo dañan a quien los recibe: nunca cambian un bloque ni prenden fuego al terreno.
 - Los eventos solo actúan en chunks ya cargados cerca de los jugadores y nunca fuerzan la carga de chunks.
@@ -118,15 +136,19 @@ Da a los ítems iconos planos de 16×16 y a las criaturas modelos 3D, y traduce 
 
 | Minecraft | Fabric | NeoForge | Forge | Java |
 |---|---|---|---|---|
-| 26.3 | ✓ | | | 25 |
+| 26.3 | ✓ | ✓ | ✓ | 25 |
 | 26.1.2 | ✓ | ✓ | ✓ | 25 |
 | 1.21.11 | ✓ | ✓ | ✓ | 21 |
+| 1.21.1 | ✓ | ✓ | ✓ | 21 |
+| 1.20.1 | ✓ | — | ✓ | 17 |
 | 1.18.2 | ✓ | — | ✓ | 17 |
 | 1.16.5 | ✓ | — | ✓ | 8 |
 
-En Fabric hace falta Fabric API. NeoForge empezó en 1.20, así que no hay versión de NeoForge para 1.18.2 ni 1.16.5.
+En Fabric hace falta Fabric API. No hay versión de NeoForge para 1.20.1, 1.18.2 ni 1.16.5.
 
 El código de 26.3 está en `src/`. El de las demás versiones está en `versions/<versión>/`: `common/` con el código del mod y una carpeta por loader con lo que lo engancha a ese loader. Los archivos terminados de cada versión (un jar por loader y el resource pack) están en `dist/<versión>/`, y `dist/UPLOAD.md` tiene los datos para publicarlos.
+
+En 1.20.1 las criaturas grandes tienen la caja de golpes de su mob de base, la comida se come al momento con clic derecho, la espera de las habilidades se ve en todos los ítems del mismo tipo y el martillo del coloso es un hacha de netherita.
 
 1.18.2 y 1.16.5 no tienen entidades de visualización ni componentes de ítems, así que en ellas:
 
@@ -141,9 +163,9 @@ El código de 26.3 está en `src/`. El de las demás versiones está en `version
 ./gradlew -p versions/<versión> dist
 ```
 
-Deja los jars y el resource pack de esa versión en `dist/<versión>/`. Para 26.3, `./gradlew dist` en la raíz (y `./gradlew build` pasa además los game tests). Gradle tiene que correr con Java 25, y los JDK 8, 17 y 21 tienen que estar instalados también: Gradle los busca solo. El Forge de 1.18.2 es un build aparte con ForgeGradle 6 (Gradle 8.8) y el de 1.16.5 usa Architectury Loom; `dist` los lanza.
+Deja los jars y el resource pack de esa versión en `dist/<versión>/`. Para 26.3, `./gradlew dist` en la raíz (y `./gradlew build` pasa además los game tests). Gradle tiene que correr con Java 25, y los JDK 8, 17 y 21 tienen que estar instalados también: Gradle los busca solo. El Forge de 1.20.1 y el de 1.18.2 son builds aparte con ForgeGradle 6 (Gradle 8.8) y el de 1.16.5 usa Architectury Loom; `dist` los lanza.
 
-- `tools/legacy_resources.py` genera los recursos de 1.18.2 y 1.16.5 a partir de los de `src/main/resources`.
+- `tools/legacy_resources.py` genera los recursos de las versiones anteriores a 1.21.4 a partir de los de las posteriores.
 - `versions/smoketest/` es una prueba de humo para un servidor dedicado: invoca todas las criaturas, mina con el pico estelar y empieza y para cada evento (`run.sh`).
 
 ## Comandos
@@ -160,10 +182,10 @@ Deja los jars y el resource pack de esa versión en `dist/<versión>/`. Para 26.
 | `/eventos help [id]` | Objetivo, recompensa y condiciones del evento activo o del indicado. |
 | `/eventos encargo [id]` | Durante la caravana, muestra encargos o entrega materiales cerca del mercader. Ids: `wheat` (48 de trigo), `iron` (12 lingotes), `rotten_flesh` (64 de carne podrida). Cada entrega da un sello; máximo dos por jugador y evento. También funciona `/worldomens contract`. |
 | `/worldomens reload` | Recarga la configuración sin reiniciar. |
-| `/worldomens give <jugadores> <ítem> [cantidad]` | Da ítems del mod: `meteorite_fragment`, `lucky_nugget`, `bloody_tear`, `blood_scythe`, `starfall_pickaxe`, `bottled_lightning`, `golden_seed`, `warlord_axe`, `captains_cutlass`, `magma_heart`, `colossus_hammer`, `unstable_pearl`, `eclipse_shard`, `frostfang`, `event_seal`, y los huevos `<criatura>_spawn_egg`. |
+| `/worldomens give <jugadores> <ítem> [cantidad]` | Da ítems del mod: `meteorite_fragment`, `lucky_nugget`, `bloody_tear`, `blood_scythe`, `starfall_pickaxe`, `bottled_lightning`, `golden_seed`, `warlord_axe`, `captains_cutlass`, `magma_heart`, `colossus_hammer`, `unstable_pearl`, `eclipse_shard`, `frostfang`, `warchiefs_cleaver`, `tidecallers_conch`, `gravediggers_shovel`, `event_seal`, y los huevos `<criatura>_spawn_egg`. |
 | `/worldomens summon <criatura> [posición]` | Invoca una criatura donde estás (o en la posición), fuera de su evento. |
 
-Ids: `blood_moon`, `gold_rush`, `meteor_shower`, `thunderstorm`, `blessed_harvest`, `merchant_caravan`, `horde`, `treasure_hunt`, `eruption` (solo en el Nether), `void_storm` (solo en el End), `eclipse`, `blizzard` (solo si hay un jugador en un bioma nevado). Para probar la luna de sangre, la horda o los meteoritos, usa antes `/time set night`.
+Ids: `blood_moon`, `gold_rush`, `meteor_shower`, `thunderstorm`, `blessed_harvest`, `merchant_caravan`, `horde`, `treasure_hunt`, `eruption` (solo en el Nether), `void_storm` (solo en el End), `eclipse`, `blizzard` (solo si hay un jugador en un bioma nevado), `firefly_night`, `fishing_festival`, `piglin_warband` (solo en el Nether), `drowned_tide` (en la costa) y `village_siege` (cerca de aldeanos). Para probar la luna de sangre, la horda, los meteoritos, la marea o el asedio, usa antes `/time set night`.
 
 ## Cómo se eligen los eventos
 
@@ -213,6 +235,12 @@ En cada dimensión, cuando termina la espera global, se sortea el próximo event
 
 **Ventisca** (`blizzard`): `freezing` true · `strayInterval` 15 · `straysPerPlayer` 2 · `yeti` true · `yetiDelay` 60 · `yetiHealth` 180 · `fangChance` 0.35.
 
+**Noche de luciérnagas** (`firefly_night`): `lightsPerPlayer` 5 · `experiencePerLight` 5. Termina al amanecer.
+
+**Festival de pesca** (`fishing_festival`): `luckLevel` 2 · `pointsPerCatch` 1 · `experiencePerCatch` 3 · `catchLimit` 40 · `goal` 10.
+
+**Banda de piglins, marea y asedio** (`piglin_warband`, `drowned_tide`, `village_siege`): `mobsPerPlayer` 4 · `extraMobsPerWave` 2 · `maxMobs` 30 · `waveBreak` 10 · `waveTimeout` 150 · `boss` true · `bossHealth` 160, 180 y 170 · `relicChance` 0.35 · `rewardXp` 50. El asedio tiene además `minVillagers` 3 · `protectVillagers` true · `heroMinutes` 20.
+
 **Horda** (`horde`): `mobsPerPlayer` 4 (monstruos por jugador en la primera oleada) · `extraMobsPerWave` 2 · `maxMobs` 30 · `waveBreak` 10 (segundos entre oleadas) · `waveTimeout` 150 (tras este tiempo llega la siguiente oleada aunque queden monstruos) · `warlord` true · `warlordHealth` 150 · `axeChance` 0.35 · `rewardXp` 50. La duración es un máximo: termina al amanecer.
 
 ## Idiomas
@@ -223,7 +251,7 @@ Español e inglés. Cada jugador ve los textos en el idioma de su juego (si no e
 
 ## English
 
-Random world events for Minecraft servers (Fabric, NeoForge and Forge): blood moons, gold rushes, meteor showers, thunderstorms, blessed harvests, merchant caravans, hordes, treasure hunts, Nether eruptions, End void storms, daytime eclipses and blizzards, with their own creatures and bosses.
+Random world events for Minecraft servers (Fabric, NeoForge and Forge): blood moons, gold rushes, meteor showers, thunderstorms, blessed harvests, merchant caravans, hordes, treasure hunts, Nether eruptions, End void storms, daytime eclipses, blizzards, firefly nights, fishing festivals, piglin warbands, drowned tides and village sieges, with their own creatures and bosses.
 
 **Server-side only.** Install it on the server; players join with vanilla Minecraft and see everything (boss bars, titles, vanilla particles and sounds). Singleplayer works too.
 
@@ -239,25 +267,30 @@ Random world events for Minecraft servers (Fabric, NeoForge and Forge): blood mo
 - **Void Storm** (End): void stalkers blink out of nowhere to hunt players, and pulses of the void lift them off the ground and let them float back down.
 - **Eclipse**: in the daytime the sky goes dark and monsters walk in the sun without burning; phantoms dive at players and the Eclipse Wraith swoops down, blinding them with pulses of darkness.
 - **Blizzard** (snowy biomes): snow and wind, strays out in the storm, and players in the open freeze little by little unless they shelter, stand by a fire or wear leather. The Frost Yeti's roar chills everyone near it.
+- **Firefly Night**: a calm night search for five personal lights, with direction and distance hints. Works in Peaceful.
+- **Fishing Festival**: a calm daytime event near water, with Luck, experience and points for every catch.
+- **Piglin Warband** (Nether): three waves of piglins, brutes and hoglins, led in the last one by the Piglin Warchief.
+- **Tide of the Drowned**: at night on a coast, three waves of drowned come ashore, led by The Tidecaller.
+- **Village Siege**: at night, when a player is in a village, three waves of undead march on it, led by The Gravedigger. Villagers and golems near players take no harm, and winning gives Hero of the Village.
 - **Convergence**: any event can come as a convergence (8% by default): half as long again, with double points and seals.
 
 **Ranking:** players score points during events. When one ends, the best three are announced and everyone who took part earns Event Seals, which nomad merchants take for relics, the strongest event items. Drawn events warn players a minute before they start.
 
 Craters only dig natural terrain (dirt, grass, sand, gravel, stone…), never building blocks, containers, liquids or spawn protection. Hordes bring no creepers, their zombies never break doors, and they only come out of dark places, never inside a lit base. Set `"blockDamage": false` (or `"craters": false`) and meteors only drop their ores. Events only act in loaded chunks near players and never force chunks to load. By default there is at most one event every three in-game days per dimension.
 
-**Creatures**, with their own 3D models: the **Blood Moon Lord** (a crowned blood-red moon with an angry face, the boss of the blood moon), the **Blood Eye** (a giant eyeball that charges through walls), the **Mimic Sack** (a living sack of gold that hops away; one hit and it bursts into gold), the **Living Meteorite** (a burning rock with eyes that climbs out of craters), the **Storm Spirit** (a thundercloud that calls lightning down on players), the **Harvest Spirit** (a friendly sprite of woven straw that leaves golden seeds), the **Nomad Merchant** (a hooded traveller under a towering pack; right-click to trade) the **Horde Warlord** (an armoured, horned brute with its own boss bar who leads the last wave of a horde), the **Spectral Captain** (a ghost pirate who calls cannon fire), the **Magma Colossus** (a beast of black rock and lava whose slams burn and throw everything around it) the **Void Stalker** (a thin shadow that blinks behind its prey), the **Eclipse Wraith** (a giant shadow of the dark sun) and the **Frost Yeti** (a roaring snow beast). An invisible vanilla mob does the moving and fighting and an item display riding it shows the model from the resource pack; without the pack, players see a floating block with the creature's name.
+**Creatures**, with their own 3D models: the **Blood Moon Lord** (a crowned blood-red moon with an angry face, the boss of the blood moon), the **Blood Eye** (a giant eyeball that charges through walls), the **Mimic Sack** (a living sack of gold that hops away; one hit and it bursts into gold), the **Living Meteorite** (a burning rock with eyes that climbs out of craters), the **Storm Spirit** (a thundercloud that calls lightning down on players), the **Harvest Spirit** (a friendly sprite of woven straw that leaves golden seeds), the **Nomad Merchant** (a hooded traveller under a towering pack; right-click to trade) the **Horde Warlord** (an armoured, horned brute with its own boss bar who leads the last wave of a horde), the **Spectral Captain** (a ghost pirate who calls cannon fire), the **Magma Colossus** (a beast of black rock and lava whose slams burn and throw everything around it) the **Void Stalker** (a thin shadow that blinks behind its prey), the **Eclipse Wraith** (a giant shadow of the dark sun) the **Frost Yeti** (a roaring snow beast), the **Piglin Warchief** (calls brutes at half health), **The Tidecaller** (drags players with an undertow) and **The Gravedigger** (raises zombies while it fights). An invisible vanilla mob does the moving and fighting and an item display riding it shows the model from the resource pack; without the pack, players see a floating block with the creature's name.
 
-**Items:** Meteorite Fragment (Haste II and Night Vision), Lucky Nugget (Luck and Haste), Bloody Tear (summons a blood moon at night), Blood Scythe (heavy weapon with lifesteal), Starfall Pickaxe (smelts ores as you mine), Bottled Lightning (calls a lightning bolt where you look), Golden Seed (ripens all the crops around at once), Warlord's Axe (heavy axe whose war cry gives you and nearby players Strength and Speed), Captain's Cutlass (quick sword that lunges forward), Magma Heart (Fire Resistance and Strength), Colossus Hammer (heavy mace that sets its target on fire), Unstable Pearl (blinks you forward), Eclipse Shard (night vision, and every monster around glows), Frostfang (a blade of ice that chills and slows) and Event Seal (currency for relics). They are vanilla items with their own name, description and effects, so they work on any client. There is also an advancement tab for the events.
+**Items:** Meteorite Fragment (Haste II and Night Vision), Lucky Nugget (Luck and Haste), Bloody Tear (summons a blood moon at night), Blood Scythe (heavy weapon with lifesteal), Starfall Pickaxe (smelts ores as you mine), Bottled Lightning (calls a lightning bolt where you look), Golden Seed (ripens all the crops around at once), Warlord's Axe (heavy axe whose war cry gives you and nearby players Strength and Speed), Captain's Cutlass (quick sword that lunges forward), Magma Heart (Fire Resistance and Strength), Colossus Hammer (heavy mace that sets its target on fire), Unstable Pearl (blinks you forward), Eclipse Shard (night vision, and every monster around glows), Frostfang (a blade of ice that chills and slows), Warchief's Cleaver (Absorption and Fire Resistance), Tidecaller's Conch (Conduit Power, Dolphin's Grace and Water Breathing), Gravedigger's Shovel (drives back undead and gives Regeneration) and Event Seal (currency for relics). They are vanilla items with their own name, description and effects, so they work on any client. There is also an advancement tab for the events.
 
 **Install:** Fabric (with Fabric API), NeoForge or Forge on the server, drop the `.jar` into `mods/`. Players install nothing.
 
-**Versions:** Minecraft 26.3 (Fabric), 26.1.2 and 1.21.11 (Fabric, NeoForge and Forge), 1.18.2 and 1.16.5 (Fabric and Forge; NeoForge does not exist there). The 26.3 code is in `src/`, the other versions are in `versions/<version>/`, and the finished jars and resource packs are in `dist/<version>/`; build one with `./gradlew -p versions/<version> dist`. On 1.18.2 and 1.16.5 creatures are invisible armor stands that wear the model, item names are in the language of whoever gets them, advancements are in English, and a few items work slightly differently (see `dist/UPLOAD.md`). The 1.16.5 jars run on Java 8.
+**Versions:** Minecraft 26.3, 26.1.2, 1.21.11 and 1.21.1 (Fabric, NeoForge and Forge), 1.20.1, 1.18.2 and 1.16.5 (Fabric and Forge). The 26.3 code is in `src/`, the other versions are in `versions/<version>/`, and the finished jars and resource packs are in `dist/<version>/`; build one with `./gradlew -p versions/<version> dist`. On 1.20.1 a few creatures and items work slightly differently (see `CHANGELOG.md`). On 1.18.2 and 1.16.5 creatures are invisible armor stands that wear the model, item names are in the language of whoever gets them, advancements are in English, and a few items work slightly differently (see `dist/UPLOAD.md`). The 1.16.5 jars run on Java 8.
 
 **Optional resource pack:** gives items flat 16×16 icons, creatures 3D models, and translates their names. Host `worldomens-<version>-resourcepack.zip` anywhere with a direct download link and set `resource-pack` and `resource-pack-sha1` (from the `.sha1` file) in `server.properties`. Without it everything still works, with the look of the vanilla base items and mobs. In singleplayer the mod loads it by itself.
 
 **Summoning:** every creature has a spawn egg (the vanilla egg of its base mob, which brings out the real creature when used on a block), and `/worldomens summon <creature> [pos]` summons one too. Summoned creatures belong to no event: they stay until defeated, with their abilities, boss bar and loot. With the mod on the client (singleplayer), a **World Omens** creative tab holds every item and egg; vanilla clients don't see it, so on servers use `/worldomens give` (eggs are `<creature>_spawn_egg`) and `summon`.
 
-**Commands** (`/worldomens`, alias `/eventos`): everyone can use `list`, `status`, `help [id]`, `ranking` (current event’s top three and your score), and `contract [id]` (alias `encargo`). During a caravan, stand within 8 blocks of its merchant and deliver 48 wheat, 12 iron ingots or 64 rotten flesh for one event seal. Each player can complete two contracts per caravan. Operators can also use `start <id>`, `stop`, `reload`, `give <players> <item> [count]`, and `summon <creature> [pos]`. Event ids include `firefly_night`, `merchant_caravan`, `blood_moon`, `gold_rush`, `meteor_shower`, `thunderstorm`, `blessed_harvest`, `horde`, `treasure_hunt`, `eruption`, `void_storm`, `eclipse`, and `blizzard`.
+**Commands** (`/worldomens`, alias `/eventos`): everyone can use `list`, `status`, `help [id]`, `ranking` (current event’s top three and your score), and `contract [id]` (alias `encargo`). During a caravan, stand within 8 blocks of its merchant and deliver 48 wheat, 12 iron ingots or 64 rotten flesh for one event seal. Each player can complete two contracts per caravan. Operators can also use `start <id>`, `stop`, `reload`, `give <players> <item> [count]`, and `summon <creature> [pos]`. Event ids include `firefly_night`, `merchant_caravan`, `blood_moon`, `gold_rush`, `meteor_shower`, `thunderstorm`, `blessed_harvest`, `horde`, `treasure_hunt`, `eruption`, `void_storm`, `eclipse`, `blizzard`, `fishing_festival`, `piglin_warband`, `drowned_tide`, and `village_siege`.
 
 **Config:** `config/worldomens.json`, times in seconds; see the tables above for every key. Missing keys are added on startup without touching yours; `/worldomens reload` applies changes.
 

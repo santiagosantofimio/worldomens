@@ -1,0 +1,11 @@
+{
+	"parent": "minecraft:block/white_wool",
+	"overrides": [
+		{
+			"predicate": {
+				"custom_model_data": 6036743
+			},
+			"model": "worldomens:item/storm_spirit"
+		}
+	]
+}

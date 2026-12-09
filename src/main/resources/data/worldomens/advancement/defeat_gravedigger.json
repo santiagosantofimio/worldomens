@@ -1,0 +1,31 @@
+{
+	"parent": "worldomens:survive_village_siege",
+	"display": {
+		"icon": {
+			"id": "minecraft:mossy_cobblestone",
+			"components": {
+				"minecraft:custom_model_data": {
+					"strings": [
+						"worldomens:gravedigger"
+					]
+				}
+			}
+		},
+		"title": {
+			"translate": "advancements.worldomens.defeat_gravedigger.title",
+			"fallback": "Buried for Good"
+		},
+		"description": {
+			"translate": "advancements.worldomens.defeat_gravedigger.description",
+			"fallback": "Defeat the Gravedigger"
+		},
+		"frame": "goal",
+		"show_toast": true,
+		"announce_to_chat": true
+	},
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:impossible"
+		}
+	}
+}

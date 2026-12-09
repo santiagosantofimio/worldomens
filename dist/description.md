@@ -1,6 +1,6 @@
 # World Omens
 
-World Omens brings sixteen random events to your Minecraft world, each with its own creatures, bosses and rewards. A minute before an event starts, everyone gets a warning. Then the moon turns red, meteors start to fall, or a horde comes out of the dark.
+World Omens brings seventeen random events to your Minecraft world, each with its own creatures, bosses and rewards. A minute before an event starts, everyone gets a warning. Then the moon turns red, meteors start to fall, or a horde comes out of the dark.
 
 ## Events
 
@@ -18,6 +18,7 @@ World Omens brings sixteen random events to your Minecraft world, each with its 
 - **Fishing Festival:** A calm daytime event near water. Fish for Luck, experience and points, and earn an advancement when you reach the goal.
 - **Piglin Warband (Nether):** Three waves of piglins, brutes and hoglins march on you, and the Piglin Warchief leads the last one. Golden armor calms the piglins, but not the brutes or the Warchief.
 - **Tide of the Drowned:** At night on a coast, three waves of drowned come ashore and The Tidecaller drags you toward the water. It ends at dawn.
+- **Village Siege:** At night, three waves of undead march on a village you are standing in, and The Gravedigger leads the last one, raising more dead as it fights. Villagers and iron golems near you take no harm, and winning earns you Hero of the Village. It ends at dawn.
 - **Blizzard:** Snow and wind in snowy biomes. Stay under a roof, by a fire or in leather, or you freeze. The Frost Yeti's roar chills everyone near it.
 - **Void Storm (End):** Void Stalkers blink in behind you and blind you, while void pulses lift you into the air and let you drift back down.
 
@@ -25,7 +26,7 @@ Now and then an event comes as a **Convergence**: half as long again, with doubl
 
 ## Creatures and rewards
 
-Meet fifteen creatures with their own 3D models, eight of them bosses. Defeat them to earn unique gear:
+Meet sixteen creatures with their own 3D models, nine of them bosses. Defeat them to earn unique gear:
 
 - **Blood Scythe:** Heals you as you hit.
 - **Starfall Pickaxe:** Smelts ores as you mine them.
@@ -39,6 +40,7 @@ Meet fifteen creatures with their own 3D models, eight of them bosses. Defeat th
 - **Golden Seed:** Ripens the crops around it at once.
 - **Warchief's Cleaver:** Gilded resolve: Absorption and Fire Resistance.
 - **Tidecaller's Conch:** Calls the sea: Conduit Power, Dolphin's Grace and Water Breathing.
+- **Gravedigger's Shovel:** Drives back nearby undead and gives Regeneration to you and nearby players.
 
 Every event also awards points. The best players are announced at the end, and everyone who took part earns Event Seals, which Nomad Merchants trade for their strongest relics.
 
@@ -46,7 +48,7 @@ Every event also awards points. The best players are announced at the end, and e
 
 - **Server-side:** Install it on the server only. Players can join with vanilla Minecraft and still see everything: boss bars, titles, particles and sounds.
 - **Optional resource pack:** Gives items and creatures their own textures and 3D models. Without it, items look like their vanilla base item and creatures show up as a floating block with their name. In singleplayer, the mod loads it by itself.
-- **Safe for your builds:** Meteor craters only dig natural terrain and never touch chests, liquids or spawn protection. Geysers, the Colossus and the Captain's cannons never break a block. You can also turn off block changes entirely.
+- **Safe for your builds:** Meteor craters only dig natural terrain and never touch chests, liquids or spawn protection. Geysers, the Colossus, the Captain's cannons and the village attackers never break a block or a door. You can also turn off block changes entirely.
 - **Configurable:** Set how often each event happens and how long it lasts, or turn it off, in `config/worldomens.json`. Apply your changes with `/worldomens reload`.
 - **Easy to try:** Operators can start any event with `/worldomens start <event>` (or `/eventos start <event>`) and summon any creature with `/worldomens summon <creature>`. Anyone can use `/worldomens help`, `/worldomens ranking` and `/worldomens contract` without operator permissions. In singleplayer, every item and spawn egg is in its own creative tab.
 - **Presets:** Choose `calm`, `normal` or `epic` in the config or with `/worldomens preset` to set how often events happen and how much combat you get.

@@ -90,6 +90,9 @@ public abstract class AssaultEvent implements WorldEvent {
 	protected void prepare(Mob mob) {
 	}
 
+	protected void rewardVictor(ServerLevel level, ServerPlayer player) {
+	}
+
 	protected void engage(Mob mob, ServerPlayer target) {
 		mob.setTarget(target);
 	}
@@ -201,6 +204,7 @@ public abstract class AssaultEvent implements WorldEvent {
 			player.sendMessage(Lang.component(player, "event." + id() + ".victory").withStyle(ChatFormatting.GOLD), net.minecraft.Util.NIL_UUID);
 			if (state.fighters.contains(player.getUUID())) {
 				Advancements.award(player, victoryAdvancement());
+				rewardVictor(level, player);
 				if (xp > 0) {
 					ExperienceOrb.award(level, player.position(), xp);
 				}

@@ -1,0 +1,17 @@
+{
+	"parent": "minecraft:item/template_spawn_egg",
+	"overrides": [
+		{
+			"predicate": {
+				"custom_model_data": 5649194
+			},
+			"model": "worldomens:item/horde_warlord"
+		},
+		{
+			"predicate": {
+				"custom_model_data": 6012553
+			},
+			"model": "worldomens:item/spectral_captain"
+		}
+	]
+}

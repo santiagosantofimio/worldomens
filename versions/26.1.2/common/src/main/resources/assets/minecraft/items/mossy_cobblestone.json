@@ -1,0 +1,19 @@
+{
+	"model": {
+		"type": "minecraft:select",
+		"property": "minecraft:custom_model_data",
+		"cases": [
+			{
+				"when": "worldomens:gravedigger",
+				"model": {
+					"type": "minecraft:model",
+					"model": "worldomens:item/gravedigger"
+				}
+			}
+		],
+		"fallback": {
+			"type": "minecraft:model",
+			"model": "minecraft:block/mossy_cobblestone"
+		}
+	}
+}

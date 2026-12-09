@@ -1,0 +1,25 @@
+{
+	"display": {
+		"icon": {
+			"item": "minecraft:raw_iron",
+			"nbt": "{CustomModelData:2965697}"
+		},
+		"title": {
+			"translate": "advancements.worldomens.root.title",
+			"fallback": "World Omens"
+		},
+		"description": {
+			"translate": "advancements.worldomens.root.description",
+			"fallback": "Strange things happen in this world"
+		},
+		"frame": "task",
+		"show_toast": false,
+		"announce_to_chat": false,
+		"background": "minecraft:textures/gui/advancements/backgrounds/stone.png"
+	},
+	"criteria": {
+		"tick": {
+			"trigger": "minecraft:tick"
+		}
+	}
+}

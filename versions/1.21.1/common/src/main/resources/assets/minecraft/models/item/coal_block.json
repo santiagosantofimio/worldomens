@@ -1,0 +1,11 @@
+{
+	"parent": "minecraft:block/coal_block",
+	"overrides": [
+		{
+			"predicate": {
+				"custom_model_data": 2183599
+			},
+			"model": "worldomens:item/eclipse_wraith"
+		}
+	]
+}

@@ -14,8 +14,10 @@ import dev.santiagosantofimio.worldomens.event.impl.AssaultEvent;
 import dev.santiagosantofimio.worldomens.event.impl.DrownedTideEvent;
 import dev.santiagosantofimio.worldomens.event.impl.FishingFestivalEvent;
 import dev.santiagosantofimio.worldomens.event.impl.PiglinWarbandEvent;
+import dev.santiagosantofimio.worldomens.event.impl.VillageSiegeEvent;
 import dev.santiagosantofimio.worldomens.item.EventItems;
 import dev.santiagosantofimio.worldomens.mob.Creature;
+import dev.santiagosantofimio.worldomens.mob.Gravedigger;
 import dev.santiagosantofimio.worldomens.mob.PiglinWarchief;
 import dev.santiagosantofimio.worldomens.mob.Tidecaller;
 import dev.santiagosantofimio.worldomens.util.Advancements;
@@ -40,7 +42,10 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.piglin.PiglinBrute;
+import net.minecraft.world.entity.monster.zombie.Husk;
 import net.minecraft.world.entity.monster.zombie.Drowned;
+import net.minecraft.world.entity.monster.zombie.Zombie;
+import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.entity.projectile.FishingHook;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -190,6 +195,106 @@ public class NewEventsGameTests {
 			helper.assertTrue(DrownedTideEvent.isOnCoast(level, player), "a player on the island is not on a coast");
 			helper.assertTrue(tide.canStart(level), "the tide cannot start on a coast at night");
 			runWaves(helper, level, player, forced, DrownedTideEvent.ID, "survive_drowned_tide", restore, spawnMobs);
+		});
+	}
+
+	@GameTest(environment = "worldomens-test:gravedigger", maxTicks = 100)
+	public void gravediggerRaisesTheDeadAndDropsItsShovel(GameTestHelper helper) {
+		ServerLevel level = helper.getLevel();
+		reset(level);
+		JsonObject settings = new JsonObject();
+		settings.addProperty("relicChance", 1.0);
+		Runnable restore = override(VillageSiegeEvent.ID, settings);
+		ServerPlayer player = player(helper, new BlockPos(1, 1, 1));
+		EventManager.start(level, event(VillageSiegeEvent.ID));
+		Husk digger = Gravedigger.spawn(level, helper.absolutePos(new BlockPos(4, 1, 4)), "en_us", 170.0);
+
+		helper.assertTrue(digger != null && Gravedigger.is(digger), "no gravedigger");
+		helper.assertTrue(Math.abs(digger.getMaxHealth() - 170.0f) < 1e-3, "gravedigger health " + digger.getMaxHealth());
+		helper.assertTrue(digger.getMainHandItem().isEmpty() && digger.getOffhandItem().isEmpty(), "the gravedigger holds something");
+		helper.assertTrue(digger.hasEffect(MobEffects.INVISIBILITY), "the gravedigger's husk is visible");
+		helper.assertFalse(Creature.parts(digger).isEmpty(), "the gravedigger has no model");
+		Gravedigger.raiseDead(level, digger);
+		List<Zombie> raised = level.getEntitiesOfClass(Zombie.class, digger.getBoundingBox().inflate(16.0),
+				zombie -> zombie.entityTags().contains(Gravedigger.RAISED_TAG));
+		helper.assertFalse(raised.isEmpty(), "the gravedigger raised nothing");
+		helper.assertTrue(raised.getFirst().entityTags().contains(VillageSiegeEvent.MOB_TAG), "the raised dead are not part of the siege");
+		digger.hurtServer(level, level.damageSources().playerAttack(player), 10000.0f);
+
+		helper.runAfterDelay(3, () -> {
+			helper.assertValueEqual(countSpecial(helper, EventItems.GRAVEDIGGERS_SHOVEL), 1, "shovels dropped");
+			helper.assertTrue(count(helper, Items.EMERALD) >= 6, "not enough emeralds from the gravedigger");
+			helper.assertTrue(Advancements.has(player, "defeat_gravedigger"), "no advancement for the gravedigger");
+			EventManager.stop(level);
+
+			Zombie zombie = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(2, 1, 2));
+			zombie.setBaby(false);
+			ItemStack shovel = EventItems.GRAVEDIGGERS_SHOVEL.create("en_us", 1);
+			player.setItemInHand(InteractionHand.MAIN_HAND, shovel);
+			InteractionResult used = UseItemCallback.EVENT.invoker().interact(player, level, InteractionHand.MAIN_HAND);
+			helper.assertTrue(used == InteractionResult.SUCCESS, "the shovel did nothing");
+			helper.assertTrue(zombie.getHealth() < zombie.getMaxHealth(), "the last rites did not hurt the undead");
+			helper.assertTrue(player.hasEffect(MobEffects.REGENERATION), "no regeneration from the shovel");
+			helper.assertTrue(player.getCooldowns().isOnCooldown(shovel), "the shovel has no cooldown");
+			zombie.discard();
+			restore.run();
+			remove(player);
+			helper.succeed();
+		});
+	}
+
+	@GameTest(environment = "worldomens-test:village_siege", maxTicks = 3000, skyAccess = true)
+	public void villageSiegeNeedsVillagersAndKeepsThemAlive(GameTestHelper helper) {
+		ServerLevel level = helper.getLevel();
+		reset(level);
+		boolean spawnMobs = level.getGameRules().get(GameRules.SPAWN_MOBS);
+		level.getGameRules().set(GameRules.SPAWN_MOBS, true, level.getServer());
+		helper.setTime(15000);
+		JsonObject quick = new JsonObject();
+		quick.addProperty("mobsPerPlayer", 1);
+		quick.addProperty("extraMobsPerWave", 0);
+		quick.addProperty("waveBreak", 1);
+		quick.addProperty("boss", false);
+		Runnable restore = override(VillageSiegeEvent.ID, quick);
+		ServerPlayer player = player(helper, new BlockPos(4, 1, 4));
+		List<ChunkPos> forced = forceArea(level, player.chunkPosition(), 4);
+		BlockPos center = helper.absolutePos(new BlockPos(4, 1, 4));
+		for (int x = -34; x <= 34; x++) {
+			for (int z = -34; z <= 34; z++) {
+				level.setBlock(center.offset(x, -1, z), Blocks.STONE.defaultBlockState(), 2);
+				for (int y = 0; y <= 5; y++) {
+					level.setBlock(center.offset(x, y, z), Blocks.AIR.defaultBlockState(), 2);
+				}
+			}
+		}
+		List<Villager> villagers = new ArrayList<>();
+		helper.startSequence().thenWaitUntil(() -> helper.assertTrue(level.isDarkOutside(), "waiting for night")).thenExecute(() -> {
+			VillageSiegeEvent siege = (VillageSiegeEvent) event(VillageSiegeEvent.ID);
+			level.getEntitiesOfClass(Villager.class, player.getBoundingBox().inflate(64.0)).forEach(Villager::discard);
+			helper.assertFalse(siege.canStart(level), "the siege started without villagers");
+			for (int i = 0; i < 3; i++) {
+				Villager villager = helper.spawn(EntityTypes.VILLAGER, new BlockPos(3 + i, 1, 6));
+				villager.setNoAi(true);
+				villagers.add(villager);
+			}
+		}).thenIdle(2).thenExecute(() -> {
+			VillageSiegeEvent siege = (VillageSiegeEvent) event(VillageSiegeEvent.ID);
+			helper.assertTrue(siege.canStart(level), "the siege cannot start next to a village at night");
+			boolean[] immunityChecked = {false};
+			helper.onEachTick(() -> {
+				Villager villager = villagers.getFirst();
+				if (!immunityChecked[0] && EventManager.active(level) != null && villager.hasEffect(MobEffects.RESISTANCE)) {
+					villager.hurtServer(level, level.damageSources().generic(), 100.0f);
+					helper.assertTrue(villager.isAlive() && villager.getHealth() == villager.getMaxHealth(), "a villager was hurt during the siege");
+					immunityChecked[0] = true;
+				}
+			});
+			runWaves(helper, level, player, forced, VillageSiegeEvent.ID, "survive_village_siege", () -> {
+				helper.assertTrue(immunityChecked[0], "the villagers were never protected");
+				helper.assertTrue(player.hasEffect(MobEffects.HERO_OF_THE_VILLAGE), "no hero of the village");
+				villagers.forEach(Villager::discard);
+				restore.run();
+			}, spawnMobs);
 		});
 	}
 

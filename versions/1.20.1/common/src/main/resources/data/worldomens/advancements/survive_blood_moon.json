@@ -1,0 +1,25 @@
+{
+	"parent": "worldomens:root",
+	"display": {
+		"icon": {
+			"item": "minecraft:ghast_tear",
+			"nbt": "{CustomModelData:4502562}"
+		},
+		"title": {
+			"translate": "advancements.worldomens.survive_blood_moon.title",
+			"fallback": "Red Dawn"
+		},
+		"description": {
+			"translate": "advancements.worldomens.survive_blood_moon.description",
+			"fallback": "Survive a blood moon until sunrise"
+		},
+		"frame": "goal",
+		"show_toast": true,
+		"announce_to_chat": true
+	},
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:impossible"
+		}
+	}
+}

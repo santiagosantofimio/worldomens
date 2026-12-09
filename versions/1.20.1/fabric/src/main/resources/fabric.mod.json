@@ -1,0 +1,35 @@
+{
+	"schemaVersion": 1,
+	"id": "worldomens",
+	"version": "${version}",
+	"name": "World Omens",
+	"description": "Random world events for servers, with their own creatures and bosses: blood moons, meteor showers, hordes, treasure hunts, Nether eruptions and more. Server-side only: vanilla clients can join.",
+	"authors": [
+		"Santiago Santofimio"
+	],
+	"contact": {
+		"sources": "https://github.com/santiagosantofimio/worldomens",
+		"issues": "https://github.com/santiagosantofimio/worldomens/issues"
+	},
+	"license": "MIT",
+	"icon": "assets/worldomens/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"dev.santiagosantofimio.worldomens.fabric.WorldOmensFabric"
+		],
+		"client": [
+			"dev.santiagosantofimio.worldomens.fabric.WorldOmensFabricClient"
+		]
+	},
+	"accessWidener": "worldomens.accesswidener",
+	"mixins": [
+		"worldomens.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=${loader_version}",
+		"minecraft": "${minecraft_version}",
+		"java": ">=${java_version}",
+		"fabric-api": "*"
+	}
+}

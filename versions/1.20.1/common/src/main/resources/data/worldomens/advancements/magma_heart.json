@@ -1,0 +1,35 @@
+{
+	"parent": "worldomens:root",
+	"display": {
+		"icon": {
+			"item": "minecraft:magma_cream",
+			"nbt": "{CustomModelData:4628334}"
+		},
+		"title": {
+			"translate": "advancements.worldomens.magma_heart.title",
+			"fallback": "Heart of Fire"
+		},
+		"description": {
+			"translate": "advancements.worldomens.magma_heart.description",
+			"fallback": "Get a magma heart during an eruption"
+		},
+		"frame": "task",
+		"show_toast": true,
+		"announce_to_chat": true
+	},
+	"criteria": {
+		"has_item": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"minecraft:magma_cream"
+						],
+						"nbt": "{worldomens_item:\"magma_heart\"}"
+					}
+				]
+			}
+		}
+	}
+}

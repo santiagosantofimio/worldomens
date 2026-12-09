@@ -119,6 +119,15 @@
 	"advancements.worldomens.defeat_tidecaller.description": "Defeat the Tidecaller",
 	"advancements.worldomens.tidecallers_conch.title": "The Sea Answers",
 	"advancements.worldomens.tidecallers_conch.description": "Get the Tidecaller's Conch",
+	"item.worldomens.gravediggers_shovel": "Gravedigger's Shovel",
+	"item.worldomens.gravediggers_shovel.lore": "Use it to say the last rites: pushes back the undead and gives Regeneration",
+	"entity.worldomens.gravedigger": "The Gravedigger",
+	"advancements.worldomens.survive_village_siege.title": "Night Watch",
+	"advancements.worldomens.survive_village_siege.description": "Defend a village through all three waves of the siege",
+	"advancements.worldomens.defeat_gravedigger.title": "Buried for Good",
+	"advancements.worldomens.defeat_gravedigger.description": "Defeat the Gravedigger",
+	"advancements.worldomens.gravediggers_shovel.title": "Last Rites",
+	"advancements.worldomens.gravediggers_shovel.description": "Get the Gravedigger's Shovel",
 	"advancements.worldomens.festival_angler.title": "Festival Angler",
 	"advancements.worldomens.festival_angler.description": "Make your quota of catches during a fishing festival"
 }

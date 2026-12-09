@@ -1,0 +1,11 @@
+{
+	"parent": "minecraft:item/template_spawn_egg",
+	"overrides": [
+		{
+			"predicate": {
+				"custom_model_data": 4551772
+			},
+			"model": "worldomens:item/frost_yeti"
+		}
+	]
+}

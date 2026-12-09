@@ -23,10 +23,15 @@ PART_SCALES = {
     "frost_yeti": 1.4,
     "piglin_warchief": 1.45,
     "tidecaller": 1.45,
+    "gravedigger": 1.45,
 }
 HEAD_ITEM_SCALE = 0.625
 
 ITEM_SWAPS = {
+    "1.21": {},
+    "1.20": {
+        "mace": "netherite_axe",
+    },
     "1.18": {
         "mace": "netherite_axe",
         "prize_pottery_sherd": "nautilus_shell",
@@ -91,8 +96,8 @@ def convert_items(modern, client, out, version, swaps):
             vanilla = json.loads(jar.read("assets/minecraft/models/item/%s.json" % item))
         except KeyError:
             sys.exit("%s has no item %s: add it to ITEM_SWAPS" % (version, item))
-        vanilla["overrides"] = [{"predicate": {"custom_model_data": number}, "model": model}
-                                for number, model in sorted(cases.items())]
+        vanilla["overrides"] = vanilla.get("overrides", []) + [
+            {"predicate": {"custom_model_data": number}, "model": model} for number, model in sorted(cases.items())]
         write_json(os.path.join(out, "assets", "minecraft", "models", "item", item + ".json"), vanilla)
     return len(overrides)
 
@@ -109,12 +114,19 @@ def add_head_transforms(out):
             json.dump(model, f, separators=(",", ":"))
 
 
-def icon(node, swaps):
+def icon(node, version, swaps):
     item = strip_namespace(node["id"])
-    result = {"item": "minecraft:" + swaps.get(item, item)}
+    item = "minecraft:" + swaps.get(item, item)
     strings = node.get("components", {}).get("minecraft:custom_model_data", {}).get("strings", [])
-    if strings:
-        result["nbt"] = "{CustomModelData:%d}" % model_number(strip_namespace(strings[0]))
+    number = model_number(strip_namespace(strings[0])) if strings else None
+    if version == "1.21":
+        result = {"id": item}
+        if number is not None:
+            result["components"] = {"minecraft:custom_model_data": number}
+        return result
+    result = {"item": item}
+    if number is not None:
+        result["nbt"] = "{CustomModelData:%d}" % number
     return result
 
 
@@ -125,7 +137,7 @@ def text(component):
 def item_predicate(predicate, version, swaps):
     item = strip_namespace(predicate["items"])
     item = "minecraft:" + swaps.get(item, item)
-    result = {"items": [item]} if version == "1.18" else {"item": item}
+    result = {"item": item} if version == "1.16" else {"items": [item]}
     data = predicate.get("predicates", {}).get("minecraft:custom_data")
     if data:
         result["nbt"] = "{" + ",".join('%s:"%s"' % (key, value) for key, value in data.items()) + "}"
@@ -134,19 +146,20 @@ def item_predicate(predicate, version, swaps):
 
 def convert_advancements(modern, out, version, swaps):
     source = os.path.join(modern, "data", MOD_ID, "advancement")
-    target = os.path.join(out, "data", MOD_ID, "advancements")
+    target = os.path.join(out, "data", MOD_ID, "advancement" if version == "1.21" else "advancements")
     for name in sorted(os.listdir(source)):
         advancement = json.load(open(os.path.join(source, name)))
         display = advancement.get("display")
         if display:
-            display["icon"] = icon(display["icon"], swaps)
-            display["title"] = text(display["title"])
-            display["description"] = text(display["description"])
+            display["icon"] = icon(display["icon"], version, swaps)
+            if version in ("1.18", "1.16"):
+                display["title"] = text(display["title"])
+                display["description"] = text(display["description"])
             if "background" in display:
                 display["background"] = display["background"].replace("minecraft:gui/", "minecraft:textures/gui/") + ".png"
         for criterion in advancement.get("criteria", {}).values():
             conditions = criterion.get("conditions", {})
-            if "items" in conditions:
+            if "items" in conditions and version != "1.21":
                 conditions["items"] = [item_predicate(p, version, swaps) for p in conditions["items"]]
         write_json(os.path.join(target, name), advancement)
     return len(os.listdir(source))
@@ -179,11 +192,16 @@ def main():
         shutil.rmtree(out)
     shutil.copytree(modern, out, ignore=shutil.ignore_patterns("items", "advancement", "fabric.mod.json"))
     items = convert_items(modern, client, out, version, swaps)
-    add_head_transforms(out)
     advancements = convert_advancements(modern, out, version, swaps)
-    add_tab_name(out)
+    if version == "1.20":
+        shutil.rmtree(os.path.join(out, "META-INF"), ignore_errors=True)
+    heads = 0
+    if version in ("1.18", "1.16"):
+        add_head_transforms(out)
+        add_tab_name(out)
+        heads = len(PART_SCALES)
     print("%s: %d item models with overrides, %d creature head transforms, %d advancements"
-          % (version, items, len(PART_SCALES), advancements))
+          % (version, items, heads, advancements))
 
 
 if __name__ == "__main__":

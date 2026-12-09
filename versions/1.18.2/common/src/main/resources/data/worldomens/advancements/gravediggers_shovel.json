@@ -1,0 +1,33 @@
+{
+	"parent": "worldomens:defeat_gravedigger",
+	"display": {
+		"icon": {
+			"item": "minecraft:iron_shovel",
+			"nbt": "{CustomModelData:2613190}"
+		},
+		"title": {
+			"text": "Last Rites"
+		},
+		"description": {
+			"text": "Get the Gravedigger's Shovel"
+		},
+		"frame": "challenge",
+		"show_toast": true,
+		"announce_to_chat": true
+	},
+	"criteria": {
+		"has_item": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"minecraft:iron_shovel"
+						],
+						"nbt": "{worldomens_item:\"gravediggers_shovel\"}"
+					}
+				]
+			}
+		}
+	}
+}

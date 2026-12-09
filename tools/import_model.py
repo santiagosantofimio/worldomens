@@ -277,7 +277,19 @@ def face_hidden(solid, lo, hi, axis, direction):
     return bool(solid[tuple(region)].all())
 
 
-def build_model(index, solid, palette, origin, voxel, texture_id, kind, big=False):
+def paint_glow(index, palette, cells, colour):
+    glow = len(palette)
+    palette.append(tuple(int(colour[i:i + 2], 16) for i in (0, 2, 4)))
+    for cell in cells:
+        x, y = (int(v) for v in cell.split(","))
+        depths = np.nonzero(index[x, y] >= 0)[0]
+        if not len(depths):
+            raise SystemExit(f"--glow {cell}: no voxel there")
+        index[x, y, depths[0]] = glow
+    return glow
+
+
+def build_model(index, solid, palette, origin, voxel, texture_id, kind, big=False, glow=None):
     elements = []
     for lo, hi, colour in boxes(index, solid):
         uv_x, uv_y = colour % 16, colour // 16
@@ -287,11 +299,15 @@ def build_model(index, solid, palette, origin, voxel, texture_id, kind, big=Fals
             if not face_hidden(solid, lo, hi, axis, direction):
                 faces[name] = {"uv": uv, "texture": "#palette"}
         if faces:
-            elements.append({
+            element = {
                 "from": [round(float(origin[a] + lo[a] * voxel), 4) for a in range(3)],
                 "to": [round(float(origin[a] + hi[a] * voxel), 4) for a in range(3)],
                 "faces": faces,
-            })
+            }
+            if colour == glow:
+                element["shade"] = False
+                element["light_emission"] = 15
+            elements.append(element)
     display = HANDHELD_DISPLAY if kind == "tool" else BLOCK_DISPLAY if kind in ("head", "crown") else {
         "gui": {"rotation": [30, 225, 0], "translation": [0, 0, 0], "scale": [0.625, 0.625, 0.625]},
         "ground": {"rotation": [0, 0, 0], "translation": [0, 2, 0], "scale": [0.5, 0.5, 0.5]},
@@ -404,8 +420,13 @@ def main():
     parser.add_argument("--flip", action="store_true", help="turn the model upside down first")
     parser.add_argument("--big", action="store_true", help="part kind only: fill 32 units instead of 16")
     parser.add_argument("--dominant", action="store_true", help="colour each voxel by its most common texture colour")
+    parser.add_argument("--glow", action="append", default=[], metavar="X,Y",
+                        help="light up the northmost voxel in this column and row")
+    parser.add_argument("--glow-colour", default="6cff74")
     parser.add_argument("--preview")
     args = parser.parse_args()
+    if args.glow and args.kind == "head":
+        raise SystemExit("--glow does not work with the head kind")
 
     positions, uvs, triangles, texture = load_glb(args.input)
     if args.big and args.kind != "part":
@@ -418,7 +439,8 @@ def main():
     if args.kind == "head":
         model, image = build_cube_model(filled, average, origin, voxel, args.texture_id)
     else:
-        model = build_model(index, solid_interior(filled), palette, origin, voxel, args.texture_id, args.kind, args.big)
+        glow = paint_glow(index, palette, args.glow, args.glow_colour) if args.glow else None
+        model = build_model(index, solid_interior(filled), palette, origin, voxel, args.texture_id, args.kind, args.big, glow)
         image = palette_texture(palette)
     with open(args.model, "w") as f:
         json.dump(model, f, separators=(",", ":"))

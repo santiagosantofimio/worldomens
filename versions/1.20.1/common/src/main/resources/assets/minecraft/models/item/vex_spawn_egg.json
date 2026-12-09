@@ -1,0 +1,23 @@
+{
+	"parent": "minecraft:item/template_spawn_egg",
+	"overrides": [
+		{
+			"predicate": {
+				"custom_model_data": 2183599
+			},
+			"model": "worldomens:item/eclipse_wraith"
+		},
+		{
+			"predicate": {
+				"custom_model_data": 3618220
+			},
+			"model": "worldomens:item/blood_eye"
+		},
+		{
+			"predicate": {
+				"custom_model_data": 6036743
+			},
+			"model": "worldomens:item/storm_spirit"
+		}
+	]
+}

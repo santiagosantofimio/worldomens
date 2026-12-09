@@ -1,0 +1,35 @@
+{
+	"parent": "worldomens:defeat_frost_yeti",
+	"display": {
+		"icon": {
+			"item": "minecraft:diamond_sword",
+			"nbt": "{CustomModelData:3159672}"
+		},
+		"title": {
+			"translate": "advancements.worldomens.frostfang.title",
+			"fallback": "Cold Steel"
+		},
+		"description": {
+			"translate": "advancements.worldomens.frostfang.description",
+			"fallback": "Get Frostfang"
+		},
+		"frame": "challenge",
+		"show_toast": true,
+		"announce_to_chat": true
+	},
+	"criteria": {
+		"has_item": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"minecraft:diamond_sword"
+						],
+						"nbt": "{worldomens_item:\"frostfang\"}"
+					}
+				]
+			}
+		}
+	}
+}

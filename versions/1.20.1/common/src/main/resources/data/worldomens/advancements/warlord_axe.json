@@ -1,0 +1,35 @@
+{
+	"parent": "worldomens:defeat_horde_warlord",
+	"display": {
+		"icon": {
+			"item": "minecraft:diamond_axe",
+			"nbt": "{CustomModelData:2209132}"
+		},
+		"title": {
+			"translate": "advancements.worldomens.warlord_axe.title",
+			"fallback": "Battle Cry"
+		},
+		"description": {
+			"translate": "advancements.worldomens.warlord_axe.description",
+			"fallback": "Get the Warlord's Axe"
+		},
+		"frame": "challenge",
+		"show_toast": true,
+		"announce_to_chat": true
+	},
+	"criteria": {
+		"has_item": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"minecraft:diamond_axe"
+						],
+						"nbt": "{worldomens_item:\"warlord_axe\"}"
+					}
+				]
+			}
+		}
+	}
+}

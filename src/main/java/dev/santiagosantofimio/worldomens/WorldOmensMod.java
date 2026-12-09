@@ -13,6 +13,8 @@ import dev.santiagosantofimio.worldomens.event.impl.EruptionEvent;
 import dev.santiagosantofimio.worldomens.event.impl.GoldRushEvent;
 import dev.santiagosantofimio.worldomens.event.impl.FireflyNightEvent;
 import dev.santiagosantofimio.worldomens.mob.Tidecaller;
+import dev.santiagosantofimio.worldomens.mob.Gravedigger;
+import dev.santiagosantofimio.worldomens.event.impl.VillageSiegeEvent;
 import dev.santiagosantofimio.worldomens.mob.PiglinWarchief;
 import dev.santiagosantofimio.worldomens.event.impl.PiglinWarbandEvent;
 import dev.santiagosantofimio.worldomens.event.impl.FishingFestivalEvent;
@@ -70,10 +72,11 @@ public class WorldOmensMod implements ModInitializer {
 		EventRegistry.register(new FishingFestivalEvent());
 		EventRegistry.register(new PiglinWarbandEvent());
 		EventRegistry.register(new DrownedTideEvent());
+		EventRegistry.register(new VillageSiegeEvent());
 
 		Creature.registerKinds(BloodMoonLord.KIND, BloodEye.KIND, MimicSack.KIND, LivingMeteorite.KIND, StormSpirit.KIND,
 				HarvestSpirit.KIND, NomadMerchant.KIND, HordeWarlord.KIND, SpectralCaptain.KIND, MagmaColossus.KIND, VoidStalker.KIND,
-				EclipseWraith.KIND, FrostYeti.KIND, PiglinWarchief.KIND, Tidecaller.KIND);
+				EclipseWraith.KIND, FrostYeti.KIND, PiglinWarchief.KIND, Tidecaller.KIND, Gravedigger.KIND);
 
 		ModConfig.load();
 		Lang.load();

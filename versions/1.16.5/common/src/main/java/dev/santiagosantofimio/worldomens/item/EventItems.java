@@ -118,6 +118,11 @@ public final class EventItems {
 	public static final EventItem TIDECALLERS_CONCH = register(new EventItem("tidecallers_conch", Items.NAUTILUS_SHELL, Rarity.EPIC, true, stack -> {
 	}));
 
+	public static final int LAST_RITES_COOLDOWN_SECONDS = 45;
+
+	public static final EventItem GRAVEDIGGERS_SHOVEL = register(new EventItem("gravediggers_shovel", Items.IRON_SHOVEL, Rarity.EPIC, false,
+			stack -> weapon(stack, 7.0, -2.8)));
+
 	public static final EventItem EVENT_SEAL = register(new EventItem("event_seal", Items.NAUTILUS_SHELL, Rarity.UNCOMMON, true, stack -> {
 	}));
 

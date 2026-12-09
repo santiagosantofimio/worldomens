@@ -155,6 +155,17 @@ public final class EventItems {
 	public static final EventItem TIDECALLERS_CONCH = register(new EventItem("tidecallers_conch", Items.NAUTILUS_SHELL, Rarity.EPIC, true,
 			stack -> stack.set(DataComponents.USE_COOLDOWN, abilityCooldown(TIDAL_BLESSING))));
 
+	public static final Identifier LAST_RITES = Identifier.fromNamespaceAndPath(WorldOmensMod.MOD_ID, "last_rites");
+	public static final int LAST_RITES_COOLDOWN_SECONDS = 45;
+
+	public static final EventItem GRAVEDIGGERS_SHOVEL = register(new EventItem("gravediggers_shovel", Items.IRON_SHOVEL, Rarity.EPIC, false, stack -> {
+		stack.set(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.builder()
+				.add(Attributes.ATTACK_DAMAGE, new AttributeModifier(Item.BASE_ATTACK_DAMAGE_ID, 7.0, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
+				.add(Attributes.ATTACK_SPEED, new AttributeModifier(Item.BASE_ATTACK_SPEED_ID, -2.8, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
+				.build());
+		stack.set(DataComponents.USE_COOLDOWN, abilityCooldown(LAST_RITES));
+	}));
+
 	public static final EventItem EVENT_SEAL = register(new EventItem("event_seal", Items.PRIZE_POTTERY_SHERD, Rarity.UNCOMMON, true, stack -> {
 	}));
 

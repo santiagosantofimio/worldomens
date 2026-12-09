@@ -1,0 +1,35 @@
+{
+	"parent": "worldomens:calm_the_storm",
+	"display": {
+		"icon": {
+			"item": "minecraft:honey_bottle",
+			"nbt": "{CustomModelData:5804841}"
+		},
+		"title": {
+			"translate": "advancements.worldomens.bottled_lightning.title",
+			"fallback": "Lightning in a Bottle"
+		},
+		"description": {
+			"translate": "advancements.worldomens.bottled_lightning.description",
+			"fallback": "Get bottled lightning from a storm spirit"
+		},
+		"frame": "challenge",
+		"show_toast": true,
+		"announce_to_chat": true
+	},
+	"criteria": {
+		"has_item": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"minecraft:honey_bottle"
+						],
+						"nbt": "{worldomens_item:\"bottled_lightning\"}"
+					}
+				]
+			}
+		}
+	}
+}

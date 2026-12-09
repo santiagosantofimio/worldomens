@@ -19,9 +19,11 @@ import dev.santiagosantofimio.worldomens.event.impl.MerchantCaravanEvent;
 import dev.santiagosantofimio.worldomens.event.impl.MeteorShowerEvent;
 import dev.santiagosantofimio.worldomens.event.impl.ThunderstormEvent;
 import dev.santiagosantofimio.worldomens.event.impl.TreasureHuntEvent;
+import dev.santiagosantofimio.worldomens.event.impl.VillageSiegeEvent;
 import dev.santiagosantofimio.worldomens.event.impl.VoidStormEvent;
 import dev.santiagosantofimio.worldomens.mob.Creature;
 import dev.santiagosantofimio.worldomens.mob.LivingMeteorite;
+import dev.santiagosantofimio.worldomens.mob.Gravedigger;
 import dev.santiagosantofimio.worldomens.mob.MagmaColossus;
 import dev.santiagosantofimio.worldomens.mob.NomadMerchant;
 import dev.santiagosantofimio.worldomens.mob.PiglinWarchief;
@@ -132,9 +134,12 @@ public class WorldOmensClientGameTests implements FabricClientGameTest {
 			showSummoned(context, singleplayer, PiglinWarchief.KIND, "worldomens_showcase_warchief_side", 9, 135.0f);
 			showSummoned(context, singleplayer, Tidecaller.KIND, "worldomens_showcase_tidecaller_front", 9, 180.0f);
 			showSummoned(context, singleplayer, Tidecaller.KIND, "worldomens_showcase_tidecaller_side", 9, 135.0f);
+			showSummoned(context, singleplayer, Gravedigger.KIND, "worldomens_showcase_gravedigger_front", 9, 180.0f);
+			showSummoned(context, singleplayer, Gravedigger.KIND, "worldomens_showcase_gravedigger_side", 9, 135.0f);
 			singleplayer.getServer().runCommand("clear @a");
 			singleplayer.getServer().runCommand("worldomens give @a warchiefs_cleaver");
 			singleplayer.getServer().runCommand("worldomens give @a tidecallers_conch");
+			singleplayer.getServer().runCommand("worldomens give @a gravediggers_shovel");
 			context.waitTicks(20);
 			context.getInput().pressKey(options -> options.keyHotbarSlots[0]);
 			context.waitTicks(30);
@@ -142,6 +147,9 @@ public class WorldOmensClientGameTests implements FabricClientGameTest {
 			context.getInput().pressKey(options -> options.keyHotbarSlots[1]);
 			context.waitTicks(30);
 			context.takeScreenshot("worldomens_hand_tidecallers_conch");
+			context.getInput().pressKey(options -> options.keyHotbarSlots[2]);
+			context.waitTicks(30);
+			context.takeScreenshot("worldomens_hand_gravediggers_shovel");
 
 			Runnable restoreConfig = fastMeteors();
 			singleplayer.getServer().runCommand("time set midnight");
@@ -166,7 +174,63 @@ public class WorldOmensClientGameTests implements FabricClientGameTest {
 			context.waitTicks(10);
 			context.takeScreenshot("worldomens_creative_tab");
 			context.setScreen(() -> null);
+			showVillageSiege(context, singleplayer);
 		}
+	}
+
+	private static void showVillageSiege(ClientGameTestContext context, TestSingleplayerContext singleplayer) {
+		String[] stage = {
+				"tp @p ~ ~ ~160",
+				"fill ~-14 ~-3 ~-4 ~14 ~-2 ~26 dirt",
+				"fill ~-14 ~-1 ~-4 ~14 ~-1 ~26 grass_block",
+				"fill ~-14 ~ ~-4 ~14 ~12 ~26 air",
+				"fill ~-1 ~-1 ~2 ~1 ~-1 ~22 dirt_path",
+				"fill ~-11 ~ ~15 ~-5 ~3 ~20 oak_planks hollow",
+				"fill ~-12 ~4 ~14 ~-4 ~4 ~21 dark_oak_planks",
+				"fill ~-8 ~ ~15 ~-8 ~1 ~15 air",
+				"setblock ~-6 ~1 ~15 glass_pane",
+				"setblock ~-10 ~1 ~15 glass_pane",
+				"fill ~5 ~ ~16 ~11 ~3 ~21 spruce_planks hollow",
+				"fill ~4 ~4 ~15 ~12 ~4 ~22 dark_oak_planks",
+				"fill ~8 ~ ~16 ~8 ~1 ~16 air",
+				"setblock ~6 ~1 ~16 glass_pane",
+				"setblock ~10 ~1 ~16 glass_pane",
+				"setblock ~ ~ ~18 bell[attachment=floor]",
+				"setblock ~-3 ~ ~13 lantern",
+				"setblock ~3 ~ ~13 lantern",
+				"summon villager ~-3 ~ ~15 {NoAI:1b,Rotation:[200f,0f]}",
+				"summon villager ~3 ~ ~15 {NoAI:1b,Rotation:[160f,0f]}",
+				"summon villager ~-6 ~ ~13 {NoAI:1b,Rotation:[210f,0f]}",
+				"summon husk ~-4 ~ ~8 {NoAI:1b,Rotation:[170f,0f]}",
+				"summon zombie ~4 ~ ~9 {NoAI:1b,Rotation:[190f,0f]}",
+				"summon skeleton ~6 ~ ~11 {NoAI:1b,Rotation:[165f,0f]}",
+				"summon zombie_villager ~-7 ~ ~10 {NoAI:1b,Rotation:[195f,0f]}"};
+		singleplayer.getServer().runCommand("gamemode creative @a");
+		singleplayer.getServer().runCommand("clear @a");
+		singleplayer.getServer().runCommand("worldomens give @a gravediggers_shovel");
+		for (String command : stage) {
+			singleplayer.getServer().runCommand("execute at @p run " + command);
+			context.waitTicks(2);
+		}
+		singleplayer.getServer().runCommand("time set 13500");
+		singleplayer.getServer().runCommand("effect give @a night_vision 60 0 true");
+		context.getInput().pressKey(options -> options.keyHotbarSlots[0]);
+		singleplayer.getServer().runOnServer(server -> {
+			ServerPlayer player = server.getPlayerList().getPlayers().get(0);
+			EventManager.start(player.level(), EventRegistry.get(VillageSiegeEvent.ID));
+			Mob digger = Creature.summon(Gravedigger.KIND, player.level(), player.blockPosition().offset(0, 0, 7), "es_es", null);
+			if (digger != null) {
+				digger.setNoAi(true);
+				digger.setYRot(180.0f);
+				digger.setYHeadRot(180.0f);
+				digger.setYBodyRot(180.0f);
+			}
+		});
+		context.getInput().lookAt(0.0f, 8.0f);
+		context.waitTicks(130);
+		context.takeScreenshot("worldomens_village_siege");
+		singleplayer.getServer().runOnServer(server -> EventManager.stop(server.getPlayerList().getPlayers().get(0).level()));
+		context.waitTicks(20);
 	}
 
 	private static Runnable fastMeteors() {

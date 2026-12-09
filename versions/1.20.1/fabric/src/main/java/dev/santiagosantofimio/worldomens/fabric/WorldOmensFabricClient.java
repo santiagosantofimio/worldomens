@@ -1,0 +1,42 @@
+package dev.santiagosantofimio.worldomens.fabric;
+
+import dev.santiagosantofimio.worldomens.WorldOmensMod;
+import dev.santiagosantofimio.worldomens.i18n.Lang;
+import dev.santiagosantofimio.worldomens.item.EventItems;
+import dev.santiagosantofimio.worldomens.mob.Creature;
+import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
+import net.minecraft.client.Minecraft;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.CreativeModeTab;
+
+public class WorldOmensFabricClient implements ClientModInitializer {
+	public static final ResourceKey<CreativeModeTab> TAB =
+			ResourceKey.create(Registries.CREATIVE_MODE_TAB, new ResourceLocation(WorldOmensMod.MOD_ID, "items"));
+
+	@Override
+	public void onInitializeClient() {
+		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, TAB, FabricItemGroup.builder()
+				.title(Component.translatableWithFallback("itemGroup." + WorldOmensMod.MOD_ID, "World Omens"))
+				.icon(() -> EventItems.BLOOD_SCYTHE.create(language(), 1))
+				.displayItems((parameters, output) -> {
+					String language = language();
+					for (EventItems.EventItem item : EventItems.all()) {
+						output.accept(item.create(language, 1));
+					}
+					for (Creature.Kind kind : Creature.kinds()) {
+						output.accept(EventItems.egg(kind, language, 1));
+					}
+				})
+				.build());
+	}
+
+	private static String language() {
+		return Lang.resolveLanguage(Minecraft.getInstance().getLanguageManager().getSelected());
+	}
+}

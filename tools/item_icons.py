@@ -299,6 +299,19 @@ def tidecallers_conch():
     return s.render({'shell': ((30, 94, 104), (58, 156, 160), (118, 210, 200))})
 
 
+@icon
+def gravediggers_shovel():
+    s = Sprite()
+    s.add('wood', thick(line(1, 14, 8, 7)))
+    s.add('iron', [(x, y) for y in range(N) for x in range(N)
+                   if abs((x - 11) - (4 - y)) <= 4 and 14 <= x + (15 - y) <= 25 and (x - 11) ** 2 + (y - 4) ** 2 <= 20])
+    s.paint([(4, 11), (5, 10)], (118, 84, 150))
+    s.paint([(11, 4), (12, 3)], (140, 255, 140))
+    s.paint([(9, 7), (10, 7), (12, 6)], (96, 70, 48))
+    return s.render({'wood': ((70, 48, 30), (110, 78, 48), (146, 108, 68)),
+                     'iron': ((92, 96, 100), (150, 156, 160), (208, 212, 216))})
+
+
 def main():
     args = sys.argv[1:]
     preview = None

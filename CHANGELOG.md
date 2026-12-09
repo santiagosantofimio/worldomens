@@ -4,7 +4,34 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
-## [2.1.1] - Unreleased
+## [2.2.0] - 2026-12-05
+
+A new event that defends a village, and Minecraft 1.21.1 and 1.20.1.
+
+### Added
+
+- **Village Siege** (`village_siege`, overworld at night): starts only when a player is near a village with at least
+  `minVillagers` villagers (3 by default). Three waves of undead march on it, led in the last wave by **The Gravedigger**
+  (170 health, raises zombies while it fights). Ends at dawn.
+- Villagers and iron golems near the players take no damage from the attack (`protectVillagers`), and the attackers do
+  not break doors or pick up items.
+- Players who win the siege get Hero of the Village (`heroMinutes`, 20 by default).
+- **Gravedigger's Shovel**: use it to drive back nearby undead and give Regeneration to nearby players. It drops from
+  The Gravedigger, sometimes, and the Nomad Merchant trades it for event seals.
+- New advancements and Spanish and English texts for everything.
+- **Minecraft 1.21.1** for Fabric, NeoForge and Forge, with its own resource pack. On this version relic cooldowns are
+  shared with the vanilla item they are made from, eatable relics are eaten like vanilla food, and the Gravedigger's
+  eyes do not glow in the dark.
+- **Minecraft 1.20.1** for Fabric and Forge, with its own resource pack. On this version bigger creatures keep the hitbox
+  of their base mob, eatable relics are eaten at once on right-click, relic cooldowns are shared with the vanilla item
+  they are made from, the Colossus Hammer is a netherite axe (there is no mace yet) and the Gravedigger's eyes do not
+  glow in the dark.
+
+### Fixed
+
+- On Forge 1.18.2 the Gold Rush did not add any extra ore drops, and the Blood Moon also strengthened the Wither.
+
+## [2.1.1] - 2026-11-30
 
 The final art for the Piglin Warchief, The Tidecaller, the Warchief's Cleaver and the Tidecaller's Conch.
 
@@ -16,7 +43,7 @@ The final art for the Piglin Warchief, The Tidecaller, the Warchief's Cleaver an
 
 - The Tidecaller no longer catches fire in daylight (a summoned one burned like a torch).
 
-## [2.1.0] - Unreleased
+## [2.1.0] - 2026-11-30
 
 Three new events, presets to tune how much combat you want, and personal statistics, on all five Minecraft versions.
 

@@ -120,6 +120,15 @@
 	"advancements.worldomens.defeat_tidecaller.description": "Derrota al Invocamareas",
 	"advancements.worldomens.tidecallers_conch.title": "El mar responde",
 	"advancements.worldomens.tidecallers_conch.description": "Consigue la Caracola del Invocamareas",
+	"item.worldomens.gravediggers_shovel": "Pala del Sepulturero",
+	"item.worldomens.gravediggers_shovel.lore": "Úsala para dar el último adiós: empuja a los no muertos y da Regeneración",
+	"entity.worldomens.gravedigger": "El Sepulturero",
+	"advancements.worldomens.survive_village_siege.title": "Guardia nocturna",
+	"advancements.worldomens.survive_village_siege.description": "Defiende una aldea durante las tres oleadas del asedio",
+	"advancements.worldomens.defeat_gravedigger.title": "Bien enterrado",
+	"advancements.worldomens.defeat_gravedigger.description": "Derrota al Sepulturero",
+	"advancements.worldomens.gravediggers_shovel.title": "El último adiós",
+	"advancements.worldomens.gravediggers_shovel.description": "Consigue la Pala del Sepulturero",
 	"advancements.worldomens.festival_angler.title": "Pescador del festival",
 	"advancements.worldomens.festival_angler.description": "Consigue tu cupo de capturas en un festival de pesca"
 }

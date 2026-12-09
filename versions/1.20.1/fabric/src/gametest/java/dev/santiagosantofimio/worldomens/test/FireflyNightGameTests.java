@@ -1,0 +1,137 @@
+package dev.santiagosantofimio.worldomens.test;
+
+import com.mojang.authlib.GameProfile;
+import dev.santiagosantofimio.worldomens.data.WorldOmensData;
+import dev.santiagosantofimio.worldomens.event.ActiveEvent;
+import dev.santiagosantofimio.worldomens.event.EventManager;
+import dev.santiagosantofimio.worldomens.event.EventRegistry;
+import dev.santiagosantofimio.worldomens.event.EventScores;
+import dev.santiagosantofimio.worldomens.event.impl.FireflyNightEvent;
+import dev.santiagosantofimio.worldomens.i18n.Lang;
+import dev.santiagosantofimio.worldomens.util.Advancements;
+import dev.santiagosantofimio.worldomens.util.Nbt;
+import io.netty.channel.embedded.EmbeddedChannel;
+import java.util.Set;
+import java.util.UUID;
+import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.NbtOps;
+import net.minecraft.network.Connection;
+import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+
+public class FireflyNightGameTests implements FabricGameTest {
+	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE, batch = "firefly_night", timeoutTicks = 100)
+	public void lightsRewardExplorationAndKeepProgress(GameTestHelper helper) {
+		ServerLevel level = helper.getLevel();
+		long originalTime = level.getDayTime();
+		EventManager.stop(level);
+		WorldOmensData.get(level).setPlan(null);
+		FireflyNightEvent event = (FireflyNightEvent) EventRegistry.get(FireflyNightEvent.ID);
+		ServerPlayer player = createPlayer(level);
+		ServerPlayer other = createPlayer(level);
+		other.setGameMode(GameType.SPECTATOR);
+		player.setGameMode(GameType.SURVIVAL);
+		BlockPos origin = helper.absolutePos(new BlockPos(2, 3, 2));
+		for (int x = -20; x <= 20; x++) {
+			for (int z = -20; z <= 20; z++) {
+				level.setBlockAndUpdate(origin.offset(x, -1, z), Blocks.STONE.defaultBlockState());
+				for (int y = 0; y <= 5; y++) {
+					level.setBlockAndUpdate(origin.offset(x, y, z), Blocks.AIR.defaultBlockState());
+				}
+			}
+		}
+		player.teleportTo(level, origin.getX() + 0.5, origin.getY(), origin.getZ() + 0.5, Set.of(), 0, 0);
+		helper.runAfterDelay(5, () -> {
+			try {
+				helper.assertTrue(event.isAvailable(level), "missing overworld availability");
+				helper.assertFalse(event.isAvailable(level.getServer().getLevel(Level.NETHER)), "available in Nether");
+				helper.assertFalse(event.isAvailable(level.getServer().getLevel(Level.END)), "available in End");
+				level.setDayTime(6000);
+				helper.assertFalse(event.canStart(level), "natural daytime start");
+				level.setDayTime(18000);
+				helper.assertTrue(event.canStart(level), "cannot start at night");
+				helper.assertTrue(EventManager.start(level, event), "event failed to start");
+				ActiveEvent active = EventManager.active(level);
+				int xp = player.totalExperience;
+				event.tick(level, active);
+				BlockPos light = FireflyNightEvent.target(active, player);
+				helper.assertTrue(light != null, "no light on open ground");
+				helper.assertTrue(level.canSeeSky(light), "light under a roof");
+				ActiveEvent pending = ActiveEvent.CODEC.parse(NbtOps.INSTANCE,
+						ActiveEvent.CODEC.encodeStart(NbtOps.INSTANCE, active).getOrThrow(false, message -> {
+					})).getOrThrow(false, message -> {
+					});
+				helper.assertTrue(light.equals(FireflyNightEvent.target(pending, player)), "pending light lost on reload");
+				helper.assertTrue(FireflyNightEvent.target(active, other) == null, "spectator received a light");
+				helper.assertTrue(Lang.text("es_es", "event.firefly_night.name").equals("Noche de luciérnagas"), "Spanish title");
+				helper.assertTrue(Lang.text("en_us", "event.firefly_night.name").equals("Firefly Night"), "English title");
+				event.tick(level, active);
+				Checks.equal(helper, player.totalExperience, xp, "standing still earned XP");
+				helper.assertTrue(EventScores.ranking(active).isEmpty(), "standing still earned points");
+				player.setGameMode(GameType.SPECTATOR);
+				player.teleportTo(light.getX() + 0.5, light.getY(), light.getZ() + 0.5);
+				event.tick(level, active);
+				Checks.equal(helper, player.totalExperience, xp, "spectator earned XP");
+				player.setGameMode(GameType.SURVIVAL);
+				for (int found = 1; found <= 5; found++) {
+					light = FireflyNightEvent.target(active, player);
+					helper.assertTrue(light != null, "missing light " + found);
+					player.teleportTo(light.getX() + 0.5, light.getY(), light.getZ() + 0.5);
+					event.tick(level, active);
+					Checks.equal(helper, player.totalExperience, xp + 5 * found, "XP per light");
+					ActiveEvent restored = ActiveEvent.CODEC.parse(NbtOps.INSTANCE,
+							ActiveEvent.CODEC.encodeStart(NbtOps.INSTANCE, active).getOrThrow(false, message -> {
+					})).getOrThrow(false, message -> {
+					});
+					Checks.equal(helper, Nbt.getIntOr(Nbt.getCompoundOrEmpty(restored.data(), player.getUUID().toString()), "found", 0), found, "saved finds");
+					event.tick(level, restored);
+					Checks.equal(helper, player.totalExperience, xp + 5 * found, "reload repeated reward");
+					player.teleportTo(origin.getX() + 0.5, origin.getY(), origin.getZ() + 0.5);
+					event.tick(level, active);
+					if (found < 5) {
+						helper.assertTrue(FireflyNightEvent.target(active, player) != null, "next light missing");
+					}
+				}
+				helper.assertTrue(Advancements.has(player, "follow_the_lights"), "missing advancement");
+				Checks.equal(helper, EventScores.ranking(active).get(0).points(), EventManager.isConvergence(active) ? 20 : 10, "exploration score");
+				event.tick(level, active);
+				helper.assertTrue(FireflyNightEvent.target(active, player) == null, "light beyond reward limit");
+				Checks.equal(helper, player.totalExperience, xp + 25, "reward limit");
+				other.setGameMode(GameType.SURVIVAL);
+				other.teleportTo(origin.getX() + 0.5, origin.getY(), origin.getZ() + 0.5);
+				event.tick(level, active);
+				BlockPos otherLight = FireflyNightEvent.target(active, other);
+				helper.assertTrue(otherLight != null, "second player lost their own route");
+				other.teleportTo(otherLight.getX() + 0.5, otherLight.getY(), otherLight.getZ() + 0.5);
+				event.tick(level, active);
+				Checks.equal(helper, other.totalExperience, 5, "second player's reward");
+				Checks.equal(helper, player.totalExperience, xp + 25, "shared rewards");
+				level.setDayTime(0);
+				helper.assertTrue(event.shouldEndEarly(level, active), "did not end at dawn");
+				EventManager.stop(level);
+				helper.assertTrue(EventManager.active(level) == null, "event still running");
+				helper.succeed();
+			} finally {
+				EventManager.stop(level);
+				level.getServer().getPlayerList().remove(player);
+				level.getServer().getPlayerList().remove(other);
+				level.setDayTime((int) originalTime);
+			}
+		});
+	}
+
+	private static ServerPlayer createPlayer(ServerLevel level) {
+		ServerPlayer player = new ServerPlayer(level.getServer(), level, new GameProfile(UUID.randomUUID(), "test-mock-player"));
+		Connection connection = new Connection(PacketFlow.SERVERBOUND);
+		new EmbeddedChannel(connection);
+		level.getServer().getPlayerList().placeNewPlayer(connection, player);
+		return player;
+	}
+}

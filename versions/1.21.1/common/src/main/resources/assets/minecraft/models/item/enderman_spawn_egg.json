@@ -1,0 +1,11 @@
+{
+	"parent": "minecraft:item/template_spawn_egg",
+	"overrides": [
+		{
+			"predicate": {
+				"custom_model_data": 1269217
+			},
+			"model": "worldomens:item/void_stalker"
+		}
+	]
+}

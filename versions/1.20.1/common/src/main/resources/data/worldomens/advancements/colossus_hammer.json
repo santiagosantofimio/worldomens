@@ -1,0 +1,35 @@
+{
+	"parent": "worldomens:defeat_magma_colossus",
+	"display": {
+		"icon": {
+			"item": "minecraft:netherite_axe",
+			"nbt": "{CustomModelData:4867544}"
+		},
+		"title": {
+			"translate": "advancements.worldomens.colossus_hammer.title",
+			"fallback": "Hammer Time"
+		},
+		"description": {
+			"translate": "advancements.worldomens.colossus_hammer.description",
+			"fallback": "Get the Colossus Hammer"
+		},
+		"frame": "challenge",
+		"show_toast": true,
+		"announce_to_chat": true
+	},
+	"criteria": {
+		"has_item": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"minecraft:netherite_axe"
+						],
+						"nbt": "{worldomens_item:\"colossus_hammer\"}"
+					}
+				]
+			}
+		}
+	}
+}

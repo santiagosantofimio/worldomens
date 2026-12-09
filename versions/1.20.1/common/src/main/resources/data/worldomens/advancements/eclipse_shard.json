@@ -1,0 +1,35 @@
+{
+	"parent": "worldomens:defeat_eclipse_wraith",
+	"display": {
+		"icon": {
+			"item": "minecraft:echo_shard",
+			"nbt": "{CustomModelData:1745574}"
+		},
+		"title": {
+			"translate": "advancements.worldomens.eclipse_shard.title",
+			"fallback": "Piece of the Dark"
+		},
+		"description": {
+			"translate": "advancements.worldomens.eclipse_shard.description",
+			"fallback": "Get an Eclipse Shard"
+		},
+		"frame": "challenge",
+		"show_toast": true,
+		"announce_to_chat": true
+	},
+	"criteria": {
+		"has_item": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": [
+							"minecraft:echo_shard"
+						],
+						"nbt": "{worldomens_item:\"eclipse_shard\"}"
+					}
+				]
+			}
+		}
+	}
+}

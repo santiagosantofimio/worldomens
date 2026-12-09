@@ -1,0 +1,23 @@
+{
+	"parent": "worldomens:survive_village_siege",
+	"display": {
+		"icon": {
+			"item": "minecraft:mossy_cobblestone",
+			"nbt": "{CustomModelData:7037271}"
+		},
+		"title": {
+			"text": "Buried for Good"
+		},
+		"description": {
+			"text": "Defeat the Gravedigger"
+		},
+		"frame": "goal",
+		"show_toast": true,
+		"announce_to_chat": true
+	},
+	"criteria": {
+		"done": {
+			"trigger": "minecraft:impossible"
+		}
+	}
+}
